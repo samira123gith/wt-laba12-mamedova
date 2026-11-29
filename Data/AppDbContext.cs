@@ -11,16 +11,10 @@ public class AppDbContext : DbContext
 
     // Начальные данные (пункт 23 методички)
     protected override void OnModelCreating(ModelBuilder modelBuilder)
-{
-    modelBuilder.Entity<Room>().HasData(
-        new Room { 
-            Id = 1, Name = "101", Category = "Стандарт", PricePerNight = 2500, IsAvailable = true, 
-            CreatedAt = DateTime.SpecifyKind(new DateTime(2026, 1, 1), DateTimeKind.Utc) 
-        },
-        new Room { 
-            Id = 2, Name = "Люкс-А", Category = "Люкс", PricePerNight = 8000, IsAvailable = true, 
-            CreatedAt = DateTime.SpecifyKind(new DateTime(2026, 1, 2), DateTimeKind.Utc) 
-        }
-    );
-}
+    {
+        modelBuilder.Entity<Room>().HasData(
+            new Room { Id = 1, Name = "101", Category = "Стандарт", PricePerNight = 2500, IsAvailable = true, CreatedAt = new DateTime(2026, 1, 1) },
+            new Room { Id = 2, Name = "Люкс-А", Category = "Люкс", PricePerNight = 8000, IsAvailable = true, CreatedAt = new DateTime(2026, 1, 2) }
+        );
+    }
 }

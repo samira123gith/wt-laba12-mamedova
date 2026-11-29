@@ -6,7 +6,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace wt_lab7_7minimalapi_mamedova.Migrations
+namespace wt_lab7_7postgres_efcore_mamedova.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration

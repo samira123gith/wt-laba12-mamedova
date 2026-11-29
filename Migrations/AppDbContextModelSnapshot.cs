@@ -8,7 +8,7 @@ using wt_lab7_7postgres_efcore_mamedova.Data;
 
 #nullable disable
 
-namespace wt_lab7_7minimalapi_mamedova.Migrations
+namespace wt_lab7_7postgres_efcore_mamedova.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     partial class AppDbContextModelSnapshot : ModelSnapshot
