@@ -1,11 +1,15 @@
 using Microsoft.EntityFrameworkCore;
 using wt_lab8_8razor_postgresql_mamedova.Data;
+using Microsoft.AspNetCore.DataProtection; 
+
 
 AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddAntiforgery(options => options.SuppressXFrameOptionsHeader = true);
-
+builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new DirectoryInfo(@"/app/keys"))
+    .SetApplicationName("wt-lab12-mamedova");
 
 // Подключение к БД (как в 7-й лабе)
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
