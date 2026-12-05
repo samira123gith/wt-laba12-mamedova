@@ -16,12 +16,19 @@ public class IndexModel : PageModel
     [BindProperty(SupportsGet = true)]
     public string? Search { get; set; }
 
-    public async Task OnGetAsync()
+    public async Task<IActionResult> OnGetAsync()
+{
+    var userLogin = HttpContext.Session.GetString("UserLogin");
+    if (string.IsNullOrEmpty(userLogin))
     {
-        var query = _context.Rooms.AsQueryable();
-        if (!string.IsNullOrWhiteSpace(Search))
-            query = query.Where(p => p.Name.Contains(Search));
-        
-        Rooms = await query.OrderBy(p => p.Name).ToListAsync();
+        return RedirectToPage("/Login");
     }
+
+    var query = _context.Rooms.AsQueryable();
+    if (!string.IsNullOrWhiteSpace(Search))
+        query = query.Where(p => p.Name.Contains(Search));
+
+    Rooms = await query.OrderBy(p => p.Name).ToListAsync();
+    return Page();
+}
 }

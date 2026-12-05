@@ -1,0 +1,15 @@
+@page
+@model wt_lab8_8razor_postgresql_mamedova.Pages.ProfileModel
+@{
+    ViewData["Title"] = "Личный кабинет";
+}
+
+<h1>Личный кабинет</h1>
+
+<p>
+    Пользователь: <strong>@Model.UserLogin</strong>
+</p>
+
+<form method="post">
+    <button type="submit">Выйти</button>
+</form>

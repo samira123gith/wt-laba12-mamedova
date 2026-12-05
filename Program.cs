@@ -20,6 +20,9 @@ if (!string.IsNullOrWhiteSpace(databaseUrl))
 
 builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
 
+// Подключаем сессии для авторизации
+builder.Services.AddSession();
+
 // Включаем Razor Pages
 builder.Services.AddRazorPages();
 
@@ -34,6 +37,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+app.UseSession();
 app.UseAuthorization();
 
 app.MapRazorPages();
