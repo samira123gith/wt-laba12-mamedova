@@ -8,4 +8,4 @@ FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
 WORKDIR /app
 COPY --from=build /app/publish .
 EXPOSE 10000
-ENTRYPOINT ["dotnet", "wt_lab8_8razor_postgresql_mamedova.dll"]
+ENTRYPOINT ["dotnet", "wt-lab12-12auth-validation-mamedova.dll"]
