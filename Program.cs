@@ -4,6 +4,8 @@ using wt_lab8_8razor_postgresql_mamedova.Data;
 AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddAntiforgery(options => options.SuppressXFrameOptionsHeader = true);
+
 
 // Подключение к БД (как в 7-й лабе)
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
