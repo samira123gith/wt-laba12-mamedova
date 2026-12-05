@@ -1,0 +1,16 @@
+@page
+@model wt_lab8_8razor_postgresql_mamedova.Pages.Rooms.DeleteModel
+
+<h1>Удалить номер</h1>
+
+<h3>Вы уверены, что хотите удалить этот номер?</h3>
+<div>
+    <p><strong>Номер:</strong> @Model.Room.Name</p>
+    <p><strong>Категория:</strong> @Model.Room.Category</p>
+    
+    <form method="post">
+        <input type="hidden" asp-for="Room.Id" />
+        <button type="submit">Удалить</button>
+        <a asp-page="./Index">Отмена</a>
+    </form>
+</div>

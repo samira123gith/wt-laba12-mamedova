@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using wt_lab7_7postgres_efcore_mamedova.Data;
+using wt_lab8_8razor_postgresql_mamedova.Data;
 
 #nullable disable
 
-namespace wt_lab7_7postgres_efcore_mamedova.Migrations
+namespace wt_lab8_8razor_postgresql_mamedova.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20261129170819_InitialCreate")]
@@ -25,7 +25,7 @@ namespace wt_lab7_7postgres_efcore_mamedova.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("wt_lab7_7postgres_efcore_mamedova.Models.Room", b =>
+            modelBuilder.Entity("wt_lab8_8razor_postgresql_mamedova.Models.Room", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()

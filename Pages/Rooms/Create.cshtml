@@ -1,0 +1,33 @@
+@page
+@model wt_lab8_8razor_postgresql_mamedova.Pages.Rooms.CreateModel
+
+<h1>Добавить новый номер</h1>
+
+<form method="post">
+    <div>
+        <label>Номер / Название:</label>
+        <input asp-for="Room.Name" />
+        <span asp-validation-for="Room.Name" style="color: red;"></span>
+    </div>
+    <div>
+        <label>Категория:</label>
+        <input asp-for="Room.Category" />
+        <span asp-validation-for="Room.Category" style="color: red;"></span>
+    </div>
+    <div>
+        <label>Цена за ночь:</label>
+        <input asp-for="Room.PricePerNight" />
+        <span asp-validation-for="Room.PricePerNight" style="color: red;"></span>
+    </div>
+    <div>
+        <label>Доступен:</label>
+        <input asp-for="Room.IsAvailable" type="checkbox" />
+    </div>
+    <div>
+        <label>Описание:</label>
+        <textarea asp-for="Room.Description"></textarea>
+    </div>
+    
+    <button type="submit">Сохранить</button>
+    <a asp-page="./Index">Назад к списку</a>
+</form>

@@ -1,11 +1,11 @@
-namespace wt_lab7_7postgres_efcore_mamedova.Models;
+namespace wt_lab8_8razor_postgresql_mamedova.Models;
 
 public class Room
 {
     public int Id { get; set; }
-    public string Name { get; set; } = "";          // Название/номер номера
-    public string Category { get; set; } = "";      // Категория (Люкс, Стандарт)
+    public string Name { get; set; } = "";          // Номер (например, "101")
+    public string Category { get; set; } = "";      // Категория (Стандарт, Люкс)
     public decimal PricePerNight { get; set; }      // Цена за ночь
-    public bool IsAvailable { get; set; }           // Свободен ли
-    public DateTime CreatedAt { get; set; }         // Добавлено для WT-7
+    public bool IsAvailable { get; set; }           // Доступен ли
+    public string Description { get; set; } = "";   // Описание (добавим для 8-й лабы)
 }
